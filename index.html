@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật!</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Màn hình bắt đầu */
+        #start-screen {
+            cursor: pointer;
+            background: #ff4757;
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+            animation: pulse 1.2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Sân khấu chính */
+        #stage {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dòng chữ trạng thái meme */
+        #status-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #2f3542;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 5;
+        }
+
+        /* Ảnh Khủng long */
+        #dino-img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            user-select: none;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hiệu ứng gồng rặn đẻ đỏ mặt + bẹp dí */
+        .dino-meme-strain {
+            animation: memeStrain 0.25s infinite;
+        }
+
+        /* Ảnh Quả trứng */
+        #egg-img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            display: none;
+            user-select: none;
+            z-index: 3;
+            margin-top: 10px;
+        }
+
+        /* Hiệu ứng trứng bay ra & nảy tưng tưng */
+        .egg-meme-pop {
+            animation: eggPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .egg-meme-crazy {
+            animation: eggCrazy 0.35s infinite;
+        }
+
+        /* Ảnh bạn thân chui ra */
+        #friend-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: memeReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            z-index: 4;
+        }
+        #friend-img {
+            width: 210px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            margin-bottom: 20px;
+            animation: headBob 1s infinite alternate ease-in-out;
+        }
+
+        /* Dòng chữ chúc mừng */
+        #birthday-text {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #ff4757;
+            text-shadow: 2px 2px 0px #fff, -2px -2px 0px #fff;
+            margin-bottom: 10px;
+        }
+        #sub-text {
+            font-size: 1.2rem;
+            color: #2f3542;
+            font-weight: 700;
+            padding: 0 20px;
+        }
+
+        /* Keyframes chuyển động meme */
+        @keyframes memeStrain {
+            0% { transform: scale(1.15, 0.8) translateX(-10px) rotate(-6deg); filter: sepia(1) saturate(5) hue-rotate(-50deg); }
+            50% { transform: scale(0.85, 1.2) translateX(10px) rotate(6deg); filter: sepia(1) saturate(8) hue-rotate(-50deg); }
+            100% { transform: scale(1.15, 0.8) translateX(-10px) rotate(-6deg); filter: sepia(1) saturate(5) hue-rotate(-50deg); }
+        }
+
+        @keyframes eggPop {
+            0% { transform: scale(0) translateY(-100px) rotate(-360deg); }
+            100% { transform: scale(1) translateY(0) rotate(0deg); }
+        }
+
+        @keyframes eggCrazy {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-25px) rotate(-20deg) scale(1.15, 0.9); }
+            50% { transform: translateY(0) rotate(0deg) scale(0.9, 1.15); }
+            75% { transform: translateY(-25px) rotate(20deg) scale(1.15, 0.9); }
+        }
+
+        @keyframes memeReveal {
+            0% { transform: scale(0) rotate(-720deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes headBob {
+            0% { transform: rotate(-5deg) scale(0.98); }
+            100% { transform: rotate(5deg) scale(1.03); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen" onclick="startStory()">🎁 Bấm vào đây để mở quà!</div>
+
+    <div id="stage">
+        <div id="status-text">💦 Khủng long đang gồng...</div>
+        
+        <!-- ĐỔI TÊN FILE ẢNH KHỦNG LONG Ở DÒNG DƯỚI -->
+        <img id="dino-img" src="khunglong.png" alt="Khủng long">
+        
+        <!-- ĐỔI TÊN FILE ẢNH QUẢ TRỨNG Ở DÒNG DƯỚI -->
+        <img id="egg-img" src="trung.png" alt="Quả trứng">
+        
+        <div id="friend-box">
+            <!-- ĐỔI TÊN FILE ẢNH BẠN CỦA BẠN Ở DÒNG DƯỚI -->
+            <img id="friend-img" src="ban.jpg" alt="Bạn của tôi">
+            <div id="birthday-text">🎉 HAPPY BIRTHDAY! 🎉</div>
+            <div id="sub-text">Chúc mừng sinh nhật sinh vật quý hiếm mới nở! Tuổi mới bớt báo nha 🎂</div>
+        </div>
+    </div>
+
+    <!-- ĐỔI TÊN FILE NHẠC Ở DÒNG DƯỚI -->
+    <audio id="bg-music" src="nhac.mp3" loop></audio>
+
+    <script>
+        function startStory() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('stage').style.display = 'flex';
+            const music = document.getElementById('bg-music');
+            music.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+
+            const statusText = document.getElementById('status-text');
+            const dino = document.getElementById('dino-img');
+            const egg = document.getElementById('egg-img');
+            const friendBox = document.getElementById('friend-box');
+
+            // Bước 1: Khủng long rặn đẻ đỏ mặt, co giãn liên tục
+            dino.classList.add('dino-meme-strain');
+
+            // Bước 2: Sau 2.5 giây, đẻ văng ra quả trứng
+            setTimeout(() => {
+                dino.classList.remove('dino-meme-strain');
+                dino.style.width = '110px';
+                dino.style.height = '110px';
+                statusText.innerText = '🥚 BỤP! Đẻ ra một cái gì đó...';
+                
+                egg.style.display = 'block';
+                egg.classList.add('egg-meme-pop');
+            }, 2500);
+
+            // Bước 3: Sau 3.3 giây, quả trứng nảy tưng tưng chuẩn bị nổ
+            setTimeout(() => {
+                egg.classList.remove('egg-meme-pop');
+                egg.classList.add('egg-meme-crazy');
+                statusText.innerText = '⚠️ CẢNH BÁO! Trứng sắp nổ!!';
+            }, 3300);
+
+            // Bước 4: Sau 5.2 giây, bạn của bạn xoay 720 độ chui ra + bắn pháo giấy
+            setTimeout(() => {
+                statusText.style.display = 'none';
+                dino.style.display = 'none';
+                egg.style.display = 'none';
+                friendBox.style.display = 'flex';
+                fireConfetti();
+            }, 5200);
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 160,
+                spread: 90,
+                origin: { y: 0.6 }
+            });
+            setInterval(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
+
